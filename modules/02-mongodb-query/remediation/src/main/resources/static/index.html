@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GustoBox Orders</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">GustoBox <span>Orders</span><em>staging</em></div>
+    <button id="logoutBtn" class="secondary hidden">Logout</button>
+</header>
+
+<main>
+    <section id="loginPanel" class="card narrow">
+        <h2>Accesso portale ordini</h2>
+        <form id="loginForm">
+            <label>Username
+                <input id="username" type="text" value="bar.centrale" required />
+            </label>
+            <label>Password
+                <input id="password" type="password" value="Customer!2024" required />
+            </label>
+            <button type="submit">Accedi</button>
+        </form>
+        <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+        <div class="card">
+            <h2 id="welcome">Benvenuto</h2>
+            <form id="filterForm" class="filters">
+                <label>Ricerca codice ordine
+                    <input id="queryInput" type="text" placeholder="es. GB-1001" />
+                </label>
+                <button type="submit">Cerca</button>
+            </form>
+        </div>
+
+        <div class="card table-wrap">
+            <table id="ordersTable">
+                <thead>
+                <tr>
+                    <th>Codice</th>
+                    <th>Cliente</th>
+                    <th>Ristorante</th>
+                    <th>Totale</th>
+                    <th>Stato</th>
+                    <th>Indirizzo</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

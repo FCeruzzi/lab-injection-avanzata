@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ComuniConnect - Bacheca</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">ComuniConnect <span>Bacheca comunale</span><em>staging</em></div>
+    <button id="logoutBtn" class="secondary hidden">Logout</button>
+</header>
+
+<main>
+    <section id="loginPanel" class="card narrow">
+        <h2>Accesso operatori</h2>
+        <form id="loginForm">
+            <label>Username
+                <input id="username" type="text" value="l.ferrara" required />
+            </label>
+            <label>Password
+                <input id="password" type="password" value="Operator!2024" required />
+            </label>
+            <button type="submit">Accedi</button>
+        </form>
+        <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+        <div class="card">
+            <h2 id="welcome">Benvenuto</h2>
+            <p class="hint">Pubblica un avviso sulla bacheca. La bacheca viene resa come HTML
+                (frammento generato dal server).</p>
+            <form id="commentForm" class="filters">
+                <label>Autore
+                    <input id="authorInput" type="text" value="Comune di Esempio" required />
+                </label>
+                <label style="flex:1 1 100%;">Testo
+                    <textarea id="textInput" rows="3" style="width:100%;">Raccolta differenziata sospesa il 25.</textarea>
+                </label>
+                <button type="submit">Pubblica</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3>Bacheca</h3>
+            <div id="board">-</div>
+        </div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

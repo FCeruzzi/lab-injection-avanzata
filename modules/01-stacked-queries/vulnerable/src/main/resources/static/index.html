@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NordCargo - Tracking Portal (staging)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">NordCargo <span>Tracking Portal</span><em>STAGING</em></div>
+    <div id="session-box" class="hidden">
+        <span id="session-user"></span>
+        <button id="logout-btn" type="button" class="secondary">Esci</button>
+    </div>
+</header>
+
+<main>
+    <section id="login-view" class="card narrow">
+        <h1>Accesso al portale</h1>
+        <form id="login-form">
+            <label>Username <input name="username" autocomplete="username" required></label>
+            <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+            <button type="submit">Accedi</button>
+            <p id="login-error" class="error"></p>
+        </form>
+    </section>
+
+    <section id="app-view" class="hidden">
+        <nav class="tabs">
+            <button type="button" data-tab="shipments" class="active">Spedizioni</button>
+            <button type="button" data-tab="audit" id="audit-tab" class="hidden">Registro attivita</button>
+        </nav>
+
+        <div id="stats" class="stats"></div>
+
+        <div id="tab-shipments">
+            <form id="search-form" class="card filters">
+                <label>Ricerca <input name="q" placeholder="Codice o cliente"></label>
+                <label>Citta <input name="city" placeholder="Origine o destinazione"></label>
+                <label>Stato
+                    <select name="status">
+                        <option value="">Tutti</option>
+                        <option value="CREATED">Creata</option>
+                        <option value="IN_TRANSIT">In transito</option>
+                        <option value="OUT_FOR_DELIVERY">In consegna</option>
+                        <option value="DELIVERED">Consegnata</option>
+                        <option value="EXCEPTION">Eccezione</option>
+                    </select>
+                </label>
+                <label>Ordina per
+                    <select name="sort">
+                        <option value="created_at">Data creazione</option>
+                        <option value="eta">Consegna prevista</option>
+                        <option value="tracking_code">Codice</option>
+                        <option value="weight_kg">Peso</option>
+                        <option value="status">Stato</option>
+                    </select>
+                </label>
+                <label>Direzione
+                    <select name="dir">
+                        <option value="desc">Decrescente</option>
+                        <option value="asc">Crescente</option>
+                    </select>
+                </label>
+                <button type="submit">Cerca</button>
+            </form>
+            <p id="search-error" class="error"></p>
+
+            <table class="card" id="results">
+                <thead>
+                <tr>
+                    <th>Codice</th><th>Cliente</th><th>Tratta</th><th>Stato</th>
+                    <th>Servizio</th><th>Peso (kg)</th><th>Consegna prevista</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="pager">
+                <button id="prev-btn" type="button" class="secondary">Precedente</button>
+                <span id="page-label"></span>
+                <button id="next-btn" type="button" class="secondary">Successiva</button>
+            </div>
+
+            <section id="detail" class="card hidden">
+                <h2>Dettaglio spedizione <span id="detail-code"></span></h2>
+                <dl id="detail-fields"></dl>
+                <h3>Storico eventi</h3>
+                <ul id="detail-events"></ul>
+            </section>
+        </div>
+
+        <div id="tab-audit" class="hidden">
+            <table class="card" id="audit-table">
+                <thead><tr><th>Data</th><th>Utente</th><th>Azione</th><th>Dettaglio</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

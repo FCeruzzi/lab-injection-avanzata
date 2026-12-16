@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RuleHub - Messaggio di benvenuto</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">RuleHub <span>Messaggio di benvenuto</span><em>staging</em></div>
+    <button id="logoutBtn" class="secondary hidden">Logout</button>
+</header>
+
+<main>
+    <section id="loginPanel" class="card narrow">
+        <h2>Accesso operatori</h2>
+        <form id="loginForm">
+            <label>Username
+                <input id="username" type="text" value="r.mauri" required />
+            </label>
+            <label>Password
+                <input id="password" type="password" value="Operator!2024" required />
+            </label>
+            <button type="submit">Accedi</button>
+        </form>
+        <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+        <div class="card">
+            <h2 id="welcome">Benvenuto</h2>
+            <p class="hint">Inserisci un nome per creare un messaggio di benvenuto.</p>
+            <form id="greetingForm" class="filters">
+                <label style="flex:1 1 100%;">Nome
+                    <input id="nameInput" type="text" value="Mario" required style="min-width:360px;" />
+                </label>
+                <button type="submit">Crea messaggio</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3>Risultato</h3>
+            <pre id="output" style="white-space:pre-wrap;background:#0b1020;color:#d6e2ff;padding:12px;border-radius:6px;min-height:80px;">-</pre>
+        </div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitPulse Members</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">FitPulse <span>Members</span><em>staging</em></div>
+    <button id="logoutBtn" class="secondary hidden">Logout</button>
+</header>
+
+<main>
+    <section id="loginPanel" class="card narrow">
+        <h2>Area soci</h2>
+        <form id="loginForm">
+            <label>Username
+                <input id="username" type="text" value="mario.atleta" required />
+            </label>
+            <label>Password
+                <input id="password" type="password" value="Member!2024" required />
+            </label>
+            <button type="submit">Accedi</button>
+        </form>
+        <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+        <div class="card">
+            <h2 id="welcome">Benvenuto</h2>
+            <dl>
+                <dt>Nome</dt><dd id="pfName">-</dd>
+                <dt>Profilo</dt><dd id="pfRole">-</dd>
+                <dt>Abbonamento</dt><dd id="pfPlan">-</dd>
+                <dt>Socio dal</dt><dd id="pfSince">-</dd>
+            </dl>
+        </div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

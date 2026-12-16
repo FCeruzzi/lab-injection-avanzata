@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FatturaGW - Intake fatture XML</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">FatturaGW <span>Intake fatture XML</span><em>staging</em></div>
+    <button id="logoutBtn" class="secondary hidden">Logout</button>
+</header>
+
+<main>
+    <section id="loginPanel" class="card narrow">
+        <h2>Accesso operatori</h2>
+        <form id="loginForm">
+            <label>Username
+                <input id="username" type="text" value="n.gallo" required />
+            </label>
+            <label>Password
+                <input id="password" type="password" value="Operator!2024" required />
+            </label>
+            <button type="submit">Accedi</button>
+        </form>
+        <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+        <div class="card">
+            <h2 id="welcome">Benvenuto</h2>
+            <p class="hint">Incolla una fattura XML. Il server la analizza ed estrae l'intestatario
+                (elemento <code>&lt;customer&gt;</code>).</p>
+            <form id="invoiceForm" class="filters">
+                <label style="flex:1 1 100%;">Fattura (XML)
+                    <textarea id="xmlInput" rows="6" style="width:100%;font-family:monospace;">&lt;?xml version="1.0"?&gt;
+&lt;invoice&gt;&lt;customer&gt;ACME S.p.A.&lt;/customer&gt;&lt;total&gt;1200&lt;/total&gt;&lt;/invoice&gt;</textarea>
+                </label>
+                <button type="submit">Analizza fattura</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3>Risultato (JSON)</h3>
+            <pre id="output" style="white-space:pre-wrap;background:#0b1020;color:#d6e2ff;padding:12px;border-radius:6px;min-height:80px;">-</pre>
+        </div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

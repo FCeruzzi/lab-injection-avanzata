@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ateneo Lazio - Portale Studenti</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">Ateneo Lazio <span>Portale Studenti</span><em>staging</em></div>
+    <button id="logoutBtn" class="secondary hidden">Logout</button>
+</header>
+
+<main>
+    <section id="loginPanel" class="card narrow">
+        <h2>Accesso studenti</h2>
+        <form id="loginForm">
+            <label>Username
+                <input id="username" type="text" value="g.rossi" required />
+            </label>
+            <label>Password
+                <input id="password" type="password" value="Student!2024" required />
+            </label>
+            <button type="submit">Accedi</button>
+        </form>
+        <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+        <div class="card">
+            <h2 id="welcome">Benvenuto</h2>
+            <form id="filterForm" class="filters">
+                <label>Cerca compagni di corso (per nome)
+                    <input id="queryInput" type="text" placeholder="es. Rossi" />
+                </label>
+                <button type="submit">Cerca</button>
+            </form>
+        </div>
+
+        <div class="card table-wrap">
+            <table id="studentsTable">
+                <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Matricola</th>
+                    <th>Corso</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

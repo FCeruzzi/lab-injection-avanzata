@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocuShare - Archivio documenti</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">DocuShare <span>Archivio documenti</span><em>staging</em></div>
+    <button id="logoutBtn" class="secondary hidden">Logout</button>
+</header>
+
+<main>
+    <section id="loginPanel" class="card narrow">
+        <h2>Accesso</h2>
+        <form id="loginForm">
+            <label>Username
+                <input id="username" type="text" value="m.conti" required />
+            </label>
+            <label>Password
+                <input id="password" type="password" value="Customer!2024" required />
+            </label>
+            <button type="submit">Accedi</button>
+        </form>
+        <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+        <div class="card">
+            <h2 id="welcome">Benvenuto</h2>
+            <p class="hint">I documenti del tuo spazio personale sono serviti da
+                <code>/api/documents/content?name=...</code>. Seleziona un documento dall'elenco
+                oppure digita un nome e aprilo.</p>
+            <button id="loadBtn">Carica elenco</button>
+            <ul id="docList" class="list"></ul>
+        </div>
+        <div class="card">
+            <h3>Apri documento</h3>
+            <form id="openForm" class="inline">
+                <label class="grow">Nome documento
+                    <input id="docName" type="text" value="benvenuto.txt" required />
+                </label>
+                <button type="submit">Apri</button>
+            </form>
+            <pre id="output" style="white-space:pre-wrap;background:#0b1020;color:#d6e2ff;padding:12px;border-radius:6px;min-height:80px;">-</pre>
+        </div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

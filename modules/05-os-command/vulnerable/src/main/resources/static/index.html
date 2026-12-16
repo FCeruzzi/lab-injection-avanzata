@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PingDesk - NetOps Diagnostics</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">PingDesk <span>NetOps Diagnostics</span><em>staging</em></div>
+    <button id="logoutBtn" class="secondary hidden">Logout</button>
+</header>
+
+<main>
+    <section id="loginPanel" class="card narrow">
+        <h2>Accesso operatori</h2>
+        <form id="loginForm">
+            <label>Username
+                <input id="username" type="text" value="l.ferrari" required />
+            </label>
+            <label>Password
+                <input id="password" type="password" value="Operator!2024" required />
+            </label>
+            <button type="submit">Accedi</button>
+        </form>
+        <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+        <div class="card">
+            <h2 id="welcome">Benvenuto</h2>
+            <form id="pingForm" class="filters">
+                <label>Host da verificare
+                    <input id="hostInput" type="text" value="127.0.0.1" />
+                </label>
+                <button type="submit">Esegui ping</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3>Output</h3>
+            <pre id="output" style="white-space:pre-wrap;background:#0b1020;color:#d6e2ff;padding:12px;border-radius:6px;min-height:80px;">-</pre>
+        </div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

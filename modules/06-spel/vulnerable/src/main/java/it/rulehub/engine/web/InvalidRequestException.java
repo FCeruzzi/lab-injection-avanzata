@@ -1,0 +1,7 @@
+package it.rulehub.engine.web;
+
+public class InvalidRequestException extends RuntimeException {
+    public InvalidRequestException(String message) {
+        super(message);
+    }
+}
